@@ -5,7 +5,7 @@
 	import Page from '../../+page.svelte';
 
 	onMount(() => {
-		session.connect(page.params.id);
+		session.connect(page.params.id!);
 		return () => session.disconnect();
 	});
 </script>

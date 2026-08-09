@@ -151,9 +151,9 @@ class AudioEngine {
 		});
 		this.#fxBitDrive = new Tone.Gain(fx.bitcrusher.enabled ? fx.bitcrusher.drive : 1);
 		this.#fxBitCrusher = new Tone.BitCrusher({
-			bits: fx.bitcrusher.bits,
-			wet: fx.bitcrusher.enabled ? fx.bitcrusher.mix : 0
+			bits: fx.bitcrusher.bits
 		});
+		this.#fxBitCrusher.wet.value = fx.bitcrusher.enabled ? fx.bitcrusher.mix : 0;
 		this.#fxBitTone = new Tone.Filter({
 			type: 'lowpass',
 			frequency: fx.bitcrusher.tone,
@@ -268,8 +268,8 @@ class AudioEngine {
 		this.#applyOscSettings();
 		this.#applyEnvelope();
 
-		this.#osc1.triggerAttackRelease('C4', 0.001, undefined, 0);
-		this.#osc2.triggerAttackRelease('C4', 0.001, undefined, 0);
+		this.#osc1?.triggerAttackRelease('C4', 0.001, undefined, 0);
+		this.#osc2?.triggerAttackRelease('C4', 0.001, undefined, 0);
 		this.#sub.triggerAttackRelease('C4', 0.001, undefined, 0);
 
 		this.started = true;
@@ -387,16 +387,6 @@ class AudioEngine {
 					detune
 				} as any);
 				break;
-			case 'pluck':
-				// PluckSynth params: attackNoise (0..1+), dampening (Hz), resonance.
-				synth.set({
-					attackNoise: 0.5 + osc.pluckAttack * 5,
-					dampening: osc.pluckDamp,
-					resonance: 0.7
-				} as any);
-				// Pluck doesn't use detune at the synth level, but we set it
-				// anyway in case future versions support it; harmless if ignored.
-				break;
 			default: {
 				const o = this.#buildOscOptions(osc) as any;
 				synth.set({ oscillator: o, detune });
@@ -425,13 +415,6 @@ class AudioEngine {
 					oscillator: { type: osc.type },
 					modulation: { type: osc.type },
 					detune
-				});
-				break;
-			case 'pluck':
-				mono.set?.({
-					attackNoise: 0.5 + osc.pluckAttack * 5,
-					dampening: osc.pluckDamp,
-					resonance: 0.7
 				});
 				break;
 			default: {

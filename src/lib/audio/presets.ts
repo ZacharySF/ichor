@@ -1095,17 +1095,6 @@ export const presets: Record<string, PresetMeta> = {
 		}
 	},
 
-	shimmer: {
-		category: 'pad',
-		patch: {
-			osc1: { type: 'sine', level: 0, octave: 2, semi: 0, fine: -4, enabled: true },
-			osc2: { type: 'sine', level: -2, octave: 2, semi: 0, fine: 4, enabled: true },
-			env: { attack: 0.7, hold: 0, decay: 0.4, sustain: 0.9, release: 1.6 },
-			filter: { cutoff: 7000, resonance: 1.5 },
-			lfo: { rate: 0.3, depth: 500, enabled: true }
-		}
-	},
-
 	dusk: {
 		category: 'pad',
 		patch: {
@@ -1361,17 +1350,6 @@ export const presets: Record<string, PresetMeta> = {
 		}
 	},
 
-	woodblock: {
-		category: 'perc',
-		patch: {
-			osc1: { type: 'triangle', level: 0, octave: 2, semi: 0, fine: 0, enabled: true },
-			osc2: { type: 'sine', level: -14, octave: 3, semi: 0, fine: 0, enabled: false },
-			env: { attack: 0.001, hold: 0, decay: 0.04, sustain: 0, release: 0.03 },
-			filter: { cutoff: 8000, resonance: 1 },
-			lfo: { rate: 4, depth: 0, enabled: false }
-		}
-	},
-
 	'conga-ish': {
 		category: 'perc',
 		patch: {
@@ -1456,17 +1434,6 @@ export const presets: Record<string, PresetMeta> = {
 			osc2: { type: 'triangle', level: -8, octave: 1, semi: 7, fine: 0, enabled: true },
 			env: { attack: 0.001, hold: 0, decay: 0.03, sustain: 0, release: 0.025 },
 			filter: { cutoff: 8000, resonance: 2 },
-			lfo: { rate: 4, depth: 0, enabled: false }
-		}
-	},
-
-	ping: {
-		category: 'perc',
-		patch: {
-			osc1: { type: 'sine', level: 0, octave: 2, semi: 0, fine: 0, enabled: true },
-			osc2: { type: 'sine', level: -8, octave: 3, semi: 0, fine: 0, enabled: true },
-			env: { attack: 0.001, hold: 0, decay: 0.4, sustain: 0.02, release: 0.3 },
-			filter: { cutoff: 10000, resonance: 1 },
 			lfo: { rate: 4, depth: 0, enabled: false }
 		}
 	},
