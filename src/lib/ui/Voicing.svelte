@@ -4,7 +4,7 @@
 
 	const v = $derived(audio.patch.voicing);
 
-	// 'porta' (poly + glide) is intentionally omitted — Tone.js PolySynth
+	// 'porta' (poly + glide) is intentionally omitted - Tone.js PolySynth
 	// allocates a fresh voice per attack so portamento has nothing to glide
 	// from, making true poly portamento not actually work in our engine.
 	const modes = ['poly', 'mono', 'legato', 'scale'] as const;

@@ -178,7 +178,7 @@
 	></div>
 {/if}
 
-<!-- Drawer container — slides up from the bottom, tab centred horizontally. -->
+<!-- Drawer container - slides up from the bottom, tab centred horizontally. -->
 <div
 	class="fixed right-0 bottom-0 left-0 z-30 flex h-[min(34rem,80vh)] translate-y-full flex-col transition-transform duration-[450ms]"
 	class:!translate-y-0={open}

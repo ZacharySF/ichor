@@ -121,8 +121,8 @@
 <!--
   Drawer + flag move as one unit. The container is anchored to the left edge
   and translated by the drawer width when open. The flag sits at right:0 of
-  the container so it's always flush against the drawer's right edge —
-  visible at the screen edge when closed, riding the drawer when open.
+  the container so it's always flush against the drawer's right edge.
+  It stays visible at the screen edge when closed and rides the drawer when open.
 -->
 <div
 	class="fixed top-0 left-0 z-30 flex h-full w-[min(28rem,90vw)] -translate-x-full transition-transform duration-[450ms]"

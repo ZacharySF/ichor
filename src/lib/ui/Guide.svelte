@@ -32,7 +32,7 @@
 		title: string;
 		icon: typeof IconType;
 		body: string;
-		// Optional inline visual key — components below render the matching demo.
+		// Optional inline visual key - components below render the matching demo.
 		visual?: 'wave' | 'envelope' | 'filter' | 'knob' | 'lfo' | 'unison';
 	};
 

@@ -118,7 +118,7 @@ export class PatchSession extends DurableObject<Env> {
 				try {
 					ws.send(JSON.stringify({ type: 'presence', count: this.#presence() }));
 				} catch {
-					/* socket gone — next ctx.getWebSockets() call will exclude it */
+					/* socket gone - next ctx.getWebSockets() call will exclude it */
 				}
 			}
 		} catch {
@@ -169,7 +169,7 @@ export class PatchSession extends DurableObject<Env> {
 
 	#fanout(msg: object, except?: WebSocket) {
 		const payload = JSON.stringify(msg);
-		// Iterate ctx.getWebSockets() — survives hibernation, no in-memory state.
+		// Iterate ctx.getWebSockets() - survives hibernation, no in-memory state.
 		for (const ws of this.ctx.getWebSockets()) {
 			if (ws === except) continue;
 			if (ws.readyState !== WebSocket.OPEN) continue;

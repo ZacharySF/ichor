@@ -141,7 +141,7 @@
 	 * Pointer events update *target* values; an rAF loop eases the patch
 	 * toward them. This smooths jittery mouse input and softens what would
 	 * otherwise be a 1:1 hard mapping. Q is mapped exponentially so the
-	 * vertical axis feels uniform — without that, the top half of the plot
+	 * vertical axis feels uniform - without that, the top half of the plot
 	 * would cover most of the audible Q range and feel snappy.
 	 */
 	const Q_MIN = 0.1;
@@ -193,7 +193,7 @@
 		const tick = (now: number) => {
 			const dt = Math.min(0.05, (now - last) / 1000);
 			last = now;
-			// 60ms time constant — feels responsive but visibly smoothed.
+			// 60ms time constant - feels responsive but visibly smoothed.
 			const k = 1 - Math.exp(-dt / 0.06);
 			// Smooth cutoff in log space so motion feels uniform across the decade.
 			const logCur = Math.log(f.cutoff);

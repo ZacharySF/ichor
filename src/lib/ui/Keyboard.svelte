@@ -143,7 +143,7 @@
 	}
 
 	function onKeyUp(e: KeyboardEvent) {
-		// Don't gate keyup on isTextTarget — if the user clicks a checkbox or
+		// Don't gate keyup on isTextTarget - if the user clicks a checkbox or
 		// input while holding a key, focus moves to that element and the keyup
 		// would otherwise be ignored, leaving the note stuck. We always want
 		// to process keyup for any binding we know about.
@@ -217,7 +217,7 @@
 </div>
 
 <style>
-	/* Natural (formerly white) keys — stealth matte dark */
+	/* Natural (formerly white) keys - stealth matte dark */
 	.key-natural {
 		background: linear-gradient(180deg, var(--ctp-surface1) 0%, var(--ctp-surface0) 100%);
 		box-shadow: inset 0 1px 1px color-mix(in srgb, var(--ctp-text) 8%, transparent);
@@ -238,7 +238,7 @@
 		color: var(--ctp-text);
 	}
 
-	/* Accidental keys — match natural styling but stay black */
+	/* Accidental keys - match natural styling but stay black */
 	.key-accidental {
 		background: linear-gradient(
 			180deg,

@@ -1,6 +1,6 @@
 /**
  * Standalone arpeggiator. Owns its own scheduler (Tone.Transport.scheduleRepeat)
- * and routes notes through audio.attack/release — same path as keyboard/MIDI.
+ * and routes notes through audio.attack/release - same path as keyboard/MIDI.
  *
  * Keyboard.svelte funnels press/release through arp.hold/unhold; when the arp
  * is disabled those calls passthrough directly to the engine.

@@ -97,7 +97,7 @@ export const LFOSchema = z.object({
 	/**
 	 * Legacy depth field. Preserved for round-tripping older patches via the
 	 * preprocessor that builds a default `filter.cutoff` route from it. The
-	 * engine itself does not read this — routes are the source of truth.
+	 * engine itself does not read this - routes are the source of truth.
 	 */
 	depth: z.number().min(0).max(10000).default(0),
 	enabled: z.boolean(),
@@ -280,7 +280,7 @@ export const PatchSchema = z.preprocess(migrateLegacyLfo, PatchObject);
 export type Patch = z.infer<typeof PatchObject>;
 
 /**
- * Input type — new fields with defaults are optional. Use for presets /
+ * Input type - new fields with defaults are optional. Use for presets /
  * inbound JSON. Includes the legacy `lfo` field as an optional alternative
  * to `lfo1`/`lfo2` so 300+ existing presets typecheck unchanged; the
  * preprocessor migrates them at parse time.
@@ -410,7 +410,7 @@ export type Section = keyof typeof SectionPartials;
  *
  * CRITICAL: Zod's `.default()` triggers on missing keys, so calling
  * `partial().parse({ spread: 50 })` would inject `unison: 1, width: 0.5,
- * type: <default>` into the result — silently clobbering sibling fields when
+ * type: <default>` into the result - silently clobbering sibling fields when
  * we then `Object.assign` over the patch. We solve this by tracking which
  * keys the caller actually provided and only returning those keys after
  * validation. Validation still runs against the full schema so out-of-range
@@ -443,7 +443,7 @@ export function validatePatch(value: unknown): Patch {
 }
 
 /**
- * Safe variant — returns a discriminated result instead of throwing. Handy
+ * Safe variant - returns a discriminated result instead of throwing. Handy
  * when the source is user-typed JSON and we want to render an error.
  */
 export function safeValidatePatch(

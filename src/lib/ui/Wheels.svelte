@@ -79,7 +79,7 @@
 		if (!modActive) return;
 		modActive = false;
 		modEl.releasePointerCapture?.(e.pointerId);
-		// Mod wheel stays put — no spring.
+		// Mod wheel stays put - no spring.
 	}
 
 	// Visual position: bend has a center indicator, mod fills from bottom.

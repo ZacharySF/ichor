@@ -57,7 +57,7 @@
 	}
 
 	function commitPreview() {
-		// User selected — snapshot is no longer needed.
+		// User selected - snapshot is no longer needed.
 		previewSnapshot = null;
 	}
 
@@ -67,7 +67,7 @@
 		if (!ctx) return;
 		ctx.clearRect(0, 0, bounds.w, bounds.h);
 
-		// Category lines — always visible, highlight on hover.
+		// Category lines - always visible, highlight on hover.
 		const hoverCat = hover !== null ? nodes[hover]?.category : null;
 		ctx.lineWidth = 1.5;
 		for (const [i, j] of edges) {
@@ -155,7 +155,7 @@
 			return inside;
 		}
 
-		// Jittered grid — keep only points inside the star.
+		// Jittered grid - keep only points inside the star.
 		// IMPORTANT: spacing must adapt to available area. When the panel is
 		// small (common at high zoom), a fixed spacing can produce fewer
 		// candidates than presets, causing many nodes to share targets which
@@ -222,8 +222,8 @@
 	// At 300+ nodes the all-pairs check becomes the frame bottleneck. By
 	// bucketing nodes into a coarse grid and only repelling against cells
 	// in our 3×3 neighborhood, we keep physics smooth at hundreds of nodes.
-	let CELL = 24; // px; ~ 2× node radius — bigger = fewer buckets but more pairs per bucket
-	let REPEL_R = 14; // px — repulsion radius (must be < CELL)
+	let CELL = 24; // px; ~ 2× node radius - bigger = fewer buckets but more pairs per bucket
+	let REPEL_R = 14; // px - repulsion radius (must be < CELL)
 	let nodeR = 4;
 	const grid = new Map<number, number[]>();
 	function cellKey(x: number, y: number): number {

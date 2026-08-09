@@ -81,7 +81,7 @@
 	></div>
 {/if}
 
-<!-- Drawer container — mirrors StrudelDrawer but tab is offset down so it sits under it. -->
+<!-- Drawer container - mirrors StrudelDrawer but tab is offset down so it sits under it. -->
 <div
 	class="fixed top-0 right-0 z-30 flex h-full w-[min(32rem,90vw)] translate-x-full transition-transform duration-[450ms]"
 	class:!translate-x-0={open}

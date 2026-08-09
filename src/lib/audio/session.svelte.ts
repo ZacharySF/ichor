@@ -14,11 +14,11 @@ import { audio, type WriteEvent } from './engine.svelte';
  *     reconnects with backoff up to 30s.
  *
  * Public surface:
- *   session.connected, session.id, session.peers          — reactive state
- *   session.broadcasting, session.broadcastName          — reactive state
- *   session.connect(id)                                   — open ws
- *   session.disconnect()                                  — close ws (no reconnect)
- *   session.broadcast(name?), session.unbroadcast()       — public listing toggle
+ *   session.connected, session.id, session.peers          - reactive state
+ *   session.broadcasting, session.broadcastName          - reactive state
+ *   session.connect(id)                                   - open ws
+ *   session.disconnect()                                  - close ws (no reconnect)
+ *   session.broadcast(name?), session.unbroadcast()       - public listing toggle
  */
 export type RemoteCursor = { x: number; y: number; color: string; updatedAt: number };
 

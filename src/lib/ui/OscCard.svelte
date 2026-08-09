@@ -74,8 +74,8 @@
 			<div class="flex flex-1 flex-col items-center">
 				<Waveform_ type={osc.type} width={osc.width} class="h-8 w-full" />
 				<span class="mt-0.5 text-[10px] tracking-wide text-subtext0 lowercase">
-					{#if isFM}fm carrier — {osc.type}
-					{:else if isAM}am carrier — {osc.type}
+					{#if isFM}fm carrier - {osc.type}
+					{:else if isAM}am carrier - {osc.type}
 					{:else}{osc.type}{/if}
 				</span>
 			</div>

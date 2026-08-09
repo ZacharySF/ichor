@@ -41,7 +41,7 @@
 
 	{#if rows.length === 0}
 		<p class="px-1 py-3 text-[11px] leading-relaxed text-overlay1">
-			no routes yet — drag an LFO or mod env title onto any knob to create one.
+			no routes yet - drag an LFO or mod env title onto any knob to create one.
 		</p>
 	{:else}
 		<div class="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto pr-0.5">

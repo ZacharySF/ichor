@@ -64,12 +64,12 @@ class AudioEngine {
 	patch = $state<Patch>(structuredClone(defaultPatch));
 
 	// PolySynth wraps a voice class (Tone.Synth, Tone.FMSynth, Tone.AMSynth).
-	// PluckSynth doesn't extend Monophonic so it cannot be wrapped in PolySynth —
-	// pluck slots leave these null and route through #pluckVoices instead.
+	// PluckSynth doesn't extend Monophonic, so it cannot be wrapped in PolySynth.
+	// Pluck slots leave these null and route through #pluckVoices instead.
 	#osc1: Tone.PolySynth<any> | null = null;
 	#osc2: Tone.PolySynth<any> | null = null;
 	#sub: Tone.PolySynth | null = null;
-	// Parallel mono synths used by legato/porta/scale modes — needed because
+	// Parallel mono synths used by legato/porta/scale modes - needed because
 	// PolySynth allocates a fresh voice per triggerAttack, leaving portamento
 	// nothing to glide from. A single Tone.Synth voice glides between
 	// consecutive triggerAttacks. Pluck slots leave these null too.
@@ -232,7 +232,7 @@ class AudioEngine {
 			oscillator: { type: this.patch.sub.type } as any,
 			detune: this.patch.sub.octave * 1200
 		});
-		// Mono companions for glide modes — synth class mirrors the poly engine.
+		// Mono companions for glide modes - synth class mirrors the poly engine.
 		// Both null when synthType is pluck.
 		this.#osc1Mono = this.#createMonoSynth(this.patch.osc1.synthType);
 		this.#osc1Mono?.connect(this.#osc1Gain);
@@ -309,7 +309,7 @@ class AudioEngine {
 	 */
 	setModulation(amount: number) {
 		this.#modulation = Math.max(0, Math.min(1, amount));
-		// Mod wheel scaling is read live by the mod tick — nothing else to do.
+		// Mod wheel scaling is read live by the mod tick - nothing else to do.
 	}
 
 	/**
@@ -364,7 +364,7 @@ class AudioEngine {
 	 * dampening, etc.) to a poly synth.
 	 */
 	#applyOscEngineSettings(synth: Tone.PolySynth<any> | null, osc: OscPatch) {
-		// Pluck slots have no shared synth — params take effect on the next
+		// Pluck slots have no shared synth - params take effect on the next
 		// attack via #triggerPluckVoice. Nothing to do here.
 		if (osc.synthType === 'pluck') return;
 		if (!synth) return;
@@ -481,7 +481,7 @@ class AudioEngine {
 		for (const v of pluckMap.values()) v.dispose();
 		pluckMap.clear();
 
-		// Build the new synths (null for pluck — handled per-note in attack()).
+		// Build the new synths (null for pluck - handled per-note in attack()).
 		const poly = this.#createPolySynth(osc.synthType);
 		poly?.connect(gain);
 		const mono = this.#createMonoSynth(osc.synthType);
@@ -544,7 +544,7 @@ class AudioEngine {
 
 	/**
 	 * Tone.PolySynth.set({ oscillator: { type } }) only updates *future* voice
-	 * options — already-allocated voice instances keep their original waveform
+	 * options - already-allocated voice instances keep their original waveform
 	 * until disposed. Since the sub usually re-uses one voice for its low
 	 * monophonic note, the waveform never changed. Mirror what
 	 * #rebuildOscSynth does for osc1/2: tear down and reconnect.
@@ -575,7 +575,7 @@ class AudioEngine {
 	#applySub(p: Partial<SubOsc>) {
 		const s = this.patch.sub;
 		if (p.type !== undefined) {
-			// Rebuild rather than .set() — see #rebuildSubSynth comment.
+			// Rebuild rather than .set() - see #rebuildSubSynth comment.
 			this.#rebuildSubSynth();
 		}
 		if (p.octave !== undefined) {
@@ -609,7 +609,7 @@ class AudioEngine {
 		const gain = which === 'osc1' ? this.#osc1Gain : this.#osc2Gain;
 
 		// Synth engine swap: dispose+rebuild both poly and mono, reapply
-		// envelope/settings, then return — no other knobs need handling here
+		// envelope/settings, then return - no other knobs need handling here
 		// because the rebuilder calls applyOscEngineSettings.
 		if (p.synthType !== undefined) {
 			this.#rebuildOscSynth(which);
@@ -1048,7 +1048,7 @@ class AudioEngine {
 		this.#held.add(note);
 		this.#lastNote = note;
 
-		// Trigger osc1 / osc2 / sub. PluckSynth needs special handling — each
+		// Trigger osc1 / osc2 / sub. PluckSynth needs special handling - each
 		// pluck note gets a fresh voice (PluckSynth has no AHDSR and decays
 		// naturally, so we let it ring out and dispose later).
 		this.#triggerSlot('osc1', note, time, useGlide);
@@ -1137,7 +1137,7 @@ class AudioEngine {
 		if (osc.synthType === 'pluck') {
 			// Pluck self-decays. We schedule disposal a bit after release so the
 			// natural ring-out finishes. PluckSynth doesn't really have a release
-			// phase — calling triggerRelease just lets it continue ringing.
+			// phase - calling triggerRelease just lets it continue ringing.
 			const map = which === 'osc1' ? this.#pluck1Voices : this.#pluck2Voices;
 			const voice = map.get(note);
 			if (voice) {
@@ -1264,7 +1264,7 @@ class AudioEngine {
 						field === 'pluckResonance'
 					) {
 						// Pluck params take effect on next attack via #triggerPluckVoice
-						// which reads from patch state — modulation here is a no-op for
+						// which reads from patch state - modulation here is a no-op for
 						// in-flight notes but will affect the next pluck.
 						// (We can't .set on the per-note PluckSynth voices here without
 						// tracking them, and rebuilding mid-ring would cut audio.)
@@ -1490,7 +1490,7 @@ class AudioEngine {
 			curve: 2,
 			getBase: () => this.patch.effects.reverb.decay,
 			apply: (v) => {
-				// Reverb decay requires re-rendering the IR — too expensive per-frame.
+				// Reverb decay requires re-rendering the IR - too expensive per-frame.
 				// We just store the modulated value; the next setReverb({decay}) will
 				// apply it. Users wanting audible decay-mod should keep mods small
 				// and rely on the visual feedback.
@@ -1581,7 +1581,7 @@ class AudioEngine {
 		// but we expose filter.cutoff already which is the most useful).
 
 		// LFO self-modulation: rate and depth. depth here means "per-route amount
-		// scale" — we expose it as a pseudo-knob 0..1 multiplied into routes.
+		// scale" - we expose it as a pseudo-knob 0..1 multiplied into routes.
 		// For simplicity we mod *rate* directly; route amounts are individually
 		// modulatable via the per-route knobs registered dynamically.
 		for (const w of ['lfo1', 'lfo2'] as const) {
@@ -1594,7 +1594,7 @@ class AudioEngine {
 				curve: 2,
 				getBase: () => this.patch[w].rate,
 				apply: () => {
-					/* read live in #modTick via patch state — handled there */
+					/* read live in #modTick via patch state - handled there */
 				}
 			});
 		}
@@ -1678,7 +1678,7 @@ class AudioEngine {
 		// wheel routings sound twice as wide, doubling their swing).
 		const wheelBoost = 1 + this.#modulation;
 
-		// First pass — figure out the *effective* (modulated) rate of each LFO
+		// First pass - figure out the *effective* (modulated) rate of each LFO
 		// from contributions to lfoN.rate routes. This is one frame behind, but
 		// inaudible.
 		const liveRate = (w: 'lfo1' | 'lfo2'): number => {
