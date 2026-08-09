@@ -31,10 +31,10 @@ A playable, hackable synth in the browser:
 - AHDSR envelope with a draggable visual editor and matching knobs
 - Multi-mode filter (lowpass / highpass / bandpass / notch) with cutoff + resonance
 - **Two LFOs** with rate + shape (sine / square / triangle / saw), each routable to virtually any continuous parameter via drag-and-drop; supports bipolar amounts (−50%..+50%)
-  - Drag an LFO's title onto any knob — a verlet-physics cable dangles from the title to the cursor; release on a knob to attach
+  - Drag an LFO's title onto any knob - a verlet-physics cable dangles from the title to the cursor; release on a knob to attach
   - Modulation amount is per-route, expressed in _knob-space_ (−50%..+50% of dial travel) so it feels consistent across exponential params like cutoff
   - Routed knobs render a yellow arc ring sized to the modulation depth, with a live indicator dot tracking the LFO's current value
-  - **Per-route `amt` is itself a knob** — drop another LFO onto it for evolving depth modulation; LFO rate is also modulatable (LFO2 → LFO1.rate gives classic FM-style sweeps)
+  - **Per-route `amt` is itself a knob** - drop another LFO onto it for evolving depth modulation; LFO rate is also modulatable (LFO2 → LFO1.rate gives classic FM-style sweeps)
   - Drag a rope over the **effects** tab and the drawer auto-opens, so you can route LFOs to any FX knob without preopening
 - **Two mod envelopes (ENV 1/ENV 2)** with AHDSR + draggable visual editor, routable as modulation sources like LFOs; supports bipolar amounts (−50%..+50%).
 - **Modulation drawer** (bottom-centre tab) with tabbed LFO/Mod Env cards, combined routing panel, and live filter response visualization.
@@ -60,9 +60,9 @@ A playable, hackable synth in the browser:
 - Live oscilloscope + spectrum analyser as the page header background
 - **Arpeggiator + voicing** side-by-side in a compact 2-row layout at the bottom of the modulation drawer
 - **Filter + envelope sections** share the main grid in a half-width split (50% each)
-- Live **filter response curve** in the modulation drawer — reflects live LFO/mod env modulation in real time
-- 400+ built-in presets in a floating, physics-based picker — **hover or arrow-key to preview** (auto-restores your working patch when you leave), click or Enter to commit
-- Live JSON patch editor on the left, **Strudel** + **Effects** drawers on the right — all built on **CodeMirror 6** with custom Catppuccin highlighting
+- Live **filter response curve** in the modulation drawer - reflects live LFO/mod env modulation in real time
+- 400+ built-in presets in a floating, physics-based picker - **hover or arrow-key to preview** (auto-restores your working patch when you leave), click or Enter to commit
+- Live JSON patch editor on the left, **Strudel** + **Effects** drawers on the right - all built on **CodeMirror 6** with custom Catppuccin highlighting
 - Catppuccin themes (**latte**, **catppuccin**, **catppuccin-oled**) with a snapping accent color picker
 - **Beginner's guide** modal: 15 lessons with embedded interactive visualizers (knob, waveform, envelope, filter)
 - Lucide icons throughout
@@ -119,7 +119,7 @@ Run `pnpm gen` whenever you:
 - change the `compatibility_date` or `compatibility_flags`
 - add a new Durable Object class to the `migrations` array
 
-You don't need to run it after every change to your code — only after
+You don't need to run it after every change to your code - only after
 `wrangler.jsonc` changes. The generated file is committed to git so CI
 also stays in sync.
 
@@ -134,10 +134,10 @@ pnpm dlx wrangler deploy
 
 `pnpm build` runs three steps in order:
 
-1. `wrangler types --check` — verifies `worker-configuration.d.ts` matches
+1. `wrangler types --check` - verifies `worker-configuration.d.ts` matches
    `wrangler.jsonc`. Run `pnpm gen` if it complains.
-2. `vite build` — builds the SvelteKit app into `.svelte-kit/cloudflare/`.
-3. `node scripts/inject-do.mjs` — esbuild-bundles the Durable Object
+2. `vite build` - builds the SvelteKit app into `.svelte-kit/cloudflare/`.
+3. `node scripts/inject-do.mjs` - esbuild-bundles the Durable Object
    classes (`PatchSession`, `Registry`) and appends them to the generated
    `_worker.js` so wrangler can find them. The Cloudflare adapter doesn't
    natively support DO exports, so this post-build step is required for
@@ -222,12 +222,12 @@ scripts/
   the input through Zod before mutating state or touching the audio graph.
 - **Write-source tagging.** Every setter accepts `'ui' | 'editor' | 'remote' | 'midi' | 'init' | 'preview'`.
   Subscribers (JSON editor, websocket sync) filter out their own
-  source tag to prevent echo loops. `'preview'` is non-broadcast — used for
+  source tag to prevent echo loops. `'preview'` is non-broadcast - used for
   ephemeral writes like preset hover.
 - **Partial-update gotcha.** Zod's `.default()` triggers on _missing_ keys,
   which silently reset sibling params during partial updates. `validateSection`
   filters the parsed output back down to the originally provided keys.
-- **`audio.subscribe(fn)`** emits a `WriteEvent` after every change — the
+- **`audio.subscribe(fn)`** emits a `WriteEvent` after every change - the
   hook surface for bidirectional sync (URL hash, websockets, Strudel).
 - **`audio.loadPatch(value, source)`** atomically validates and applies a full patch.
 
@@ -239,7 +239,6 @@ scripts/
 pnpm dlx sv@0.15.1 create --template minimal --types ts \
   --add prettier eslint tailwindcss="plugins:none" \
         sveltekit-adapter="adapter:cloudflare+cfTarget:workers" \
-        mcp="ide:opencode" \
   --install pnpm Ichor
 ```
 
@@ -253,11 +252,10 @@ Built in public, in small increments. The rough direction, loosest to firmest:
 - sampling (mic, file, tab capture)
 - export (WAV / MP3 / stems / MIDI)
 - granular / wavetable synths
-- AI helpers (vibe → arrangement, "more space", etc.)
 - accessibility, gamepad / Pi controllers
 - guided exploration & genre templates, Synplant-style sound exploration
 
-Nothing here is committed to. It's a list of things that would be cool, in roughly the order they make sense to build. **Sequencing is intentionally out of scope** — that lane belongs to [Strudel](https://strudel.cc).
+Nothing here is committed to. It's a list of things that would be cool, in roughly the order they make sense to build. **Sequencing is intentionally out of scope** - that lane belongs to [Strudel](https://strudel.cc).
 
 ---
 
