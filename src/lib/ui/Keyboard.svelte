@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { audio } from '$lib/audio/engine.svelte';
 	import { arp } from '$lib/audio/arp.svelte';
-	import { keyboardState } from './keyboard.svelte';
+	import { keyboardState } from './keyboardState.svelte';
 	import { SvelteMap, SvelteSet } from 'svelte/reactivity';
 
 	type Props = { octaves?: number };

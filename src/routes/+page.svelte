@@ -5,7 +5,7 @@
 	import Voicing from '$lib/ui/Voicing.svelte';
 	import Arp from '$lib/ui/Arp.svelte';
 	import SoundDesign from '$lib/ui/SoundDesign.svelte';
-	import { keyboardState } from '$lib/ui/keyboard.svelte';
+	import { keyboardState } from '$lib/ui/keyboardState.svelte';
 	import ThemeToggle from '$lib/ui/ThemeToggle.svelte';
 	import Visualizer from '$lib/ui/Visualizer.svelte';
 	import PatchEditor from '$lib/ui/PatchEditor.svelte';
