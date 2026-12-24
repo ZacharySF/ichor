@@ -39,7 +39,7 @@ Most synths want an installer, a licence and an afternoon. ichor wants a browser
   <a href="https://ichor.songseeker.cc/"><picture><source media="(max-width: 600px)" srcset="docs/assets/play-phone.svg"><img src="docs/assets/play.svg" width="512" alt="Play ichor in your browser, nothing to install"></picture></a>
 </p>
 
-If you're new to synths, press *guide*: it has 15 short lessons.
+If you're new to synths, press _guide_: it has 15 short lessons.
 
 <br>
 
@@ -51,7 +51,7 @@ If you're new to synths, press *guide*: it has 15 short lessons.
 
 **Make it move.** There are two LFOs and two extra envelopes. Drag one by its title and a cable follows your cursor; let go on a knob and it's connected. Every connection has its own amount, up or down, and the knob shows you where it is right now.
 
-**Play it together.** Press *share* and you get a link. Whoever opens it is editing the same patch as you, live.
+**Play it together.** Press _share_ and you get a link. Whoever opens it is editing the same patch as you, live.
 
 <br>
 
@@ -107,14 +107,14 @@ It's [MIT licensed](LICENSE), and the copyright is `nunera`'s.
 <details>
 <summary><b>Layout</b></summary>
 
-| Path | What |
-| --- | --- |
-| `src/lib/audio/` | The synth engine, patch format, MIDI, modulation and sessions |
-| `src/lib/ui/` | Controls, drawers, keyboard and visualizers |
-| `src/lib/server/` | The Durable Objects |
-| `src/routes/` | Pages and session endpoints |
-| `scripts/inject-do.mjs` | Adds the Durable Objects to the worker build |
-| `wrangler.jsonc` | Cloudflare bindings and deployment |
+| Path                    | What                                                          |
+| ----------------------- | ------------------------------------------------------------- |
+| `src/lib/audio/`        | The synth engine, patch format, MIDI, modulation and sessions |
+| `src/lib/ui/`           | Controls, drawers, keyboard and visualizers                   |
+| `src/lib/server/`       | The Durable Objects                                           |
+| `src/routes/`           | Pages and session endpoints                                   |
+| `scripts/inject-do.mjs` | Adds the Durable Objects to the worker build                  |
+| `wrangler.jsonc`        | Cloudflare bindings and deployment                            |
 
 </details>
 
